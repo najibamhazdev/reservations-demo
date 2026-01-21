@@ -11,6 +11,15 @@ class Reservation extends Model
 {
     use HasFactory;
 
+    protected $fillable = [
+        'venue_id','customer_name','customer_email','customer_phone',
+        'start_at','end_at','status','created_by'
+    ];
+
+    protected $casts = [
+        'start_at' => 'datetime',
+        'end_at' => 'datetime',
+    ];
 
 
     public function venue()

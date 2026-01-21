@@ -18,6 +18,9 @@ class EventServiceProvider extends ServiceProvider
         Registered::class => [
             SendEmailVerificationNotification::class,
         ],
+        \App\Events\ReservationCreated::class => [
+            \App\Listeners\QueueReservationConfirmation::class,
+        ],
     ];
 
     /**
