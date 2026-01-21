@@ -42,7 +42,9 @@ class ReservationService
                 ]);
             }
 
-            return Reservation::create([
+            
+
+            $reservation = Reservation::create([
                 'venue_id' => $venueId,
                 'customer_name' => $data['customer_name'],
                 'customer_email' => $data['customer_email'] ?? null,
@@ -52,6 +54,10 @@ class ReservationService
                 'status' => 'confirmed',
                 'created_by' => $user->id,
             ]);
+
+            event(new \App\Events\ReservationCreated($reservation));
+
+            return $reservation;
         });
     }
 
