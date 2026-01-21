@@ -1,30 +1,33 @@
-<script setup>
-import HelloWorld from './components/HelloWorld.vue'
-</script>
 
 <template>
-  <div>
-    <a href="https://vite.dev" target="_blank">
-      <img src="/vite.svg" class="logo" alt="Vite logo" />
-    </a>
-    <a href="https://vuejs.org/" target="_blank">
-      <img src="./assets/vue.svg" class="logo vue" alt="Vue logo" />
-    </a>
+  <div style="max-width: 980px; margin: 0 auto; padding: 16px;">
+    <header style="display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:16px;">
+      <div style="font-weight:700;">Reservations Demo</div>
+
+      <nav style="display:flex; gap:10px; align-items:center;">
+        <RouterLink v-if="isAuthed" to="/">Dashboard</RouterLink>
+        <RouterLink v-if="isAuthed" to="/reservations/new">New Reservation</RouterLink>
+        <button v-if="isAuthed" @click="logout" style="cursor:pointer;">Logout</button>
+      </nav>
+    </header>
+
+    <RouterView />
   </div>
-  <HelloWorld msg="Vite + Vue" />
 </template>
 
-<style scoped>
-.logo {
-  height: 6em;
-  padding: 1.5em;
-  will-change: filter;
-  transition: filter 300ms;
+<script setup>
+import { computed } from "vue";
+import { useAuthStore } from "./stores/auth";
+
+const auth = useAuthStore();
+const isAuthed = computed(() => auth.isAuthed);
+
+async function logout() {
+  await auth.logout();
 }
-.logo:hover {
-  filter: drop-shadow(0 0 2em #646cffaa);
-}
-.logo.vue:hover {
-  filter: drop-shadow(0 0 2em #42b883aa);
-}
+</script>
+
+<style>
+a { text-decoration: none; }
+a.router-link-active { font-weight: 700; }
 </style>
